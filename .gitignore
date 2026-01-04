@@ -2,6 +2,7 @@
 .idea/
 .vscode/
 .github/_/
+.direnv/
 .lefthook-local.yml
 
 # Nodejs modules
