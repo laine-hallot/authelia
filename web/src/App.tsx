@@ -21,7 +21,7 @@ import LocalStorageMethodContextProvider from "@contexts/LocalStorageMethodConte
 import ThemeContextProvider from "@contexts/ThemeContext";
 import NotificationsContext from "@hooks/NotificationsContext";
 import { Notification } from "@models/Notifications";
-import { getBasePath } from "@utils/BasePath";
+//import { getBasePath } from "@utils/BasePath";
 import {
     getDuoSelfEnrollment,
     getPasskeyLogin,
@@ -55,7 +55,7 @@ function App() {
                     <CssBaseline />
                     <NotificationsContext.Provider value={{ notification, setNotification }}>
                         <LocalStorageMethodContextProvider>
-                            <Router basename={getBasePath()}>
+                            <Router>
                                 <NotificationBar onClose={() => setNotification(null)} />
                                 <Routes>
                                     <Route path={ResetPasswordStep1Route} element={<ResetPasswordStep1 />} />

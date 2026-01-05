@@ -29,6 +29,9 @@ access_control:
       policy: 'one_factor'
     - domain: 'secure.example.com'
       policy: 'two_factor'
+    - domain: 'front.example.com'
+      policy: 'bypass'
+
 
 session:
   secret: 'insecure_session_secret'

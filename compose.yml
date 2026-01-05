@@ -1,0 +1,25 @@
+services:
+  frontend:
+    build:
+      context: .
+      no_cache: true
+      pull: true
+      dockerfile_inline: |
+        FROM node:24.12.0
+        RUN npm i -g pnpm
+    volumes:
+      - "./web:/www"
+    container_name: "frontend"
+    networks:
+      local_net: {}
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.public.rule: "Host(`authelia.example.com`)"
+      traefik.http.routers.public.entrypoints: "https"
+      traefik.http.routers.public.tls: "true"
+      traefik.http.routers.public.tls.options: "default"
+    working_dir: "/www"
+    command: ["pnpm", "run", "start"]
+networks:
+  local_net:
+    external: true
